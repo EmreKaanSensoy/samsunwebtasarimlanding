@@ -1,0 +1,17 @@
+{
+  "name": "Samsun Web Tasarım",
+  "short_name": "Samsun Web",
+  "description": "Samsun'un yerel ve profesyonel web tasarım, yazılım, e-ticaret ve SEO ajansı.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#ff5722",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/images/hero_bg.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

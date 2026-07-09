@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samsun Web Tasarım | Kurumsal Web Yazılım & Yerel SEO Hizmetleri</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Samsun web tasarım - Mobil uyumlu modern kurumsal web siteleri, e-ticaret çözümleri, Google yerel SEO ve sosyal medya yönetimi hizmetleri. Hızlı teklif isteyin!">
+  <meta name="keywords" content="samsun web tasarım, samsun web yazılım, samsun e-ticaret, samsun seo, webbeyaz, websiyah, kurumsal web tasarım">
+  <meta name="author" content="Samsun Web Tasarım | samsunwebtasarim.com">
+  <link rel="canonical" href="https://samsunwebtasarim.com">
+  
+  <!-- Open Graph -->
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Samsun Web Tasarım | Kurumsal Web Yazılım & Yerel SEO Hizmetleri">
+  <meta property="og:description" content="Mobil uyumlu modern web siteleri, B2B/B2C e-ticaret çözümleri ve Google'da üst sıraya çıkaran yerel SEO hizmetleri.">
+  <meta property="og:url" content="https://samsunwebtasarim.com">
+  <meta property="og:site_name" content="Samsun Web Tasarım">
+  
+  <!-- Favicon and PWA -->
+  <link rel="shortcut icon" href="assets/images/hero_bg.png" type="image/png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ff5722">
+  
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Local Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Local Business Schema (JSON-LD) for Local SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Samsun Web Tasarım",
+    "image": "https://samsunwebtasarim.com/assets/images/hero_bg.png",
+    "@id": "https://samsunwebtasarim.com/#localbusiness",
+    "url": "https://samsunwebtasarim.com",
+    "telephone": "+903620000000",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Kılıçdede Mah. Ülkem Sokak No:8 Borkonut Niş Plaza B Blok Kat:4, D:37",
+      "addressLocality": "İlkadım",
+      "addressRegion": "Samsun",
+      "postalCode": "55030",
+      "addressCountry": "TR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 41.277639,
+      "longitude": 36.3495189
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "sameAs": [
+      "https://www.facebook.com/webbeyaz/",
+      "https://www.instagram.com/websiyah/"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor" id="cursorDot"></div>
+  <div class="custom-cursor-circle" id="cursorCircle"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-logo" id="preloaderLogo"></div>
+    <div class="preloader-bar">
+      <div class="preloader-progress"></div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container nav-container">
+      <a href="#home" class="logo-text">samsun<span class="text-gradient">web</span>tasarım</a>
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="Menüyü Aç">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Ana Sayfa</a></li>
+          <li><a href="#services">Hizmetlerimiz</a></li>
+          <li><a href="#portfolio">Projelerimiz</a></li>
+          <li><a href="#about">Biz Kimiz</a></li>
+          <li><a href="#contact" class="btn-nav-teklif">Teklif Al</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-tagline">
+          <i class="fa-solid fa-circle"></i> Samsun'un Yerel Tasarım Ajansı
+        </div>
+        <h1 class="hero-title">İşletmenizi <br><span class="text-gradient">Dijital Dünyaya</span> Taşıyoruz.</h1>
+        <p class="hero-desc">Modern, mobil uyumlu ve Google SEO odaklı web siteleri ile dijital varlığınızı güçlendirin. Samsun'da markanızı zirveye taşıyalım.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Bizimle Başlayın <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#portfolio" class="btn-secondary">Çalışmalarımız</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Group Brands (Signature) Section -->
+  <section class="signature-section">
+    <div class="container">
+      <h2 class="sig-title">Grup Markalarımızın Gücüyle Hizmetinizdeyiz</h2>
+      <div class="sig-logos">
+        <a href="https://www.webbeyaz.com" target="_blank" rel="noopener" class="sig-brand white-accent" style="display: inline-flex; align-items: center; justify-content: center;"><i class="fa-solid fa-desktop" style="font-size: 1.2rem; color: var(--accent-color); margin-right: 8px;"></i>webbeyaz</a>
+        <a href="https://www.websiyah.com" target="_blank" rel="noopener" class="sig-brand black-accent" style="display: inline-flex; align-items: center; justify-content: center;"><i class="fa-solid fa-terminal" style="font-size: 1.1rem; color: #7c4dff; margin-right: 8px;"></i>websiyah</a>
+        <a href="#home" class="sig-brand" style="opacity: 1; color: var(--text-primary); display: inline-flex; align-items: center; justify-content: center;"><i class="fa-solid fa-location-dot" style="font-size: 1.1rem; color: var(--accent-color); margin-right: 8px;"></i>samsunwebtasarim</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <p class="section-subtitle">Neler Yapıyoruz?</p>
+      <h2 class="section-title">Uzmanlık Alanlarımız</h2>
+      <div class="services-grid" id="dynamic-home-services-list">
+        <!-- Dynamic services loaded from JS -->
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3 class="service-title">Kurumsal Web Tasarım</h3>
+          <p class="service-desc">Mobil uyumlu, hızlı açılan, markanızın kurumsal prestijini yansıtan benzersiz arayüz tasarımları.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+          <h3 class="service-title">E-Ticaret Çözümleri</h3>
+          <p class="service-desc">Kullanıcı dostu, ödeme altyapıları entegreli, ürünlerinizi internet üzerinden kolayca satabileceğiniz sistemler.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <h3 class="service-title">Google Yerel SEO</h3>
+          <p class="service-desc">Samsun ve çevresinde arama motorlarında ilk sayfalarda yer alarak potansiyel müşterilerinize kolayca ulaşın.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Section -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num" data-target="10">0</div>
+          <div class="stat-label">Yıllık Deneyim</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="1000">0</div>
+          <div class="stat-label">Mutlu Müşteri</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="1500">0</div>
+          <div class="stat-label">Tamamlanan Proje</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio / Projects Section -->
+  <section class="portfolio-section" id="portfolio">
+    <div class="container">
+      <p class="section-subtitle">Neler Yaptık?</p>
+      <h2 class="section-title">Bazı Başarı Hikayelerimiz</h2>
+      <div class="portfolio-grid" id="dynamic-projects-list">
+        <!-- Dynamic projects loaded from JS -->
+        <div class="portfolio-card">
+          <div class="portfolio-visual mock-bg-1"></div>
+          <div class="portfolio-bg"></div>
+          <div class="portfolio-info">
+            <span class="portfolio-tag">Web Tasarım & Yazılım</span>
+            <h3 class="portfolio-title">Tekkeköy Belediyesi</h3>
+            <p class="portfolio-desc">Modern belediyecilik vizyonuna uygun, vatandaşa kolay erişim sunan kapsamlı portal çalışması.</p>
+          </div>
+        </div>
+        <div class="portfolio-card">
+          <div class="portfolio-visual mock-bg-2"></div>
+          <div class="portfolio-bg"></div>
+          <div class="portfolio-info">
+            <span class="portfolio-tag">E-Ticaret & Entegrasyon</span>
+            <h3 class="portfolio-title">Samsun Sanayi Ticaret</h3>
+            <p class="portfolio-desc">B2B sipariş yönetim sistemleri ve B2C e-ticaret altyapısı.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section (Biz Kimiz) -->
+  <section class="contact-section" id="about" style="background-color: var(--bg-primary);">
+    <div class="container">
+      <div class="contact-grid" style="align-items: center;">
+        <div>
+          <p class="section-subtitle">Biz Kimiz?</p>
+          <h2 class="section-title">Samsun'un Güçlü Dijital Çözüm Ortağı</h2>
+          <p class="contact-desc">
+            Samsun Web Tasarım, ulusal ve uluslararası düzeyde dijital ajans hizmetleri sunan <strong>webbeyaz</strong> ile <strong>websiyah</strong> markalarının Samsun yerelindeki işletmelere daha yakın destek vermek amacıyla kurduğu ortak bir dijital hizmet iştirakidir.
+          </p>
+          <p class="contact-desc">
+            On yılı aşkın süredir internet hizmetleri, mobil uyumlu modern web tasarımları, özel e-ticaret yazılımları ve Google arama motoru optimizasyonu (SEO) alanında faaliyet gösteriyoruz. Samsun'daki işletmelerin dijital varlığını güçlendirip pazar paylarını büyütmelerini sağlıyoruz.
+          </p>
+        </div>
+        <div class="about-values-card" style="background-color: var(--bg-secondary); border: 1px solid rgba(255,255,255,0.03); padding: 40px; border-radius: 20px;">
+          <h3 style="margin-bottom: 20px; font-family: var(--font-headings); font-size: 1.5rem;"><i class="fa-solid fa-gem text-gradient"></i> Değerlerimiz</h3>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 15px;">
+            <li style="font-size: 0.95rem;"><strong style="color: var(--text-primary);"><i class="fa-solid fa-circle-check" style="color: var(--accent-color); margin-right: 8px;"></i> Şeffaflık:</strong> Tüm projelerimizde planlama ve geliştirme aşamalarını anlık olarak paylaşırız.</li>
+            <li style="font-size: 0.95rem;"><strong style="color: var(--text-primary);"><i class="fa-solid fa-circle-check" style="color: var(--accent-color); margin-right: 8px;"></i> Hız ve Performans:</strong> Tasarladığımız siteler en hızlı sunucularda yüksek hız puanlarıyla barındırılır.</li>
+            <li style="font-size: 0.95rem;"><strong style="color: var(--text-primary);"><i class="fa-solid fa-circle-check" style="color: var(--accent-color); margin-right: 8px;"></i> Kesintisiz Destek:</strong> Proje tesliminden sonra da bakım, güvenlik ve içerik güncellemeleriyle her zaman yanınızdayız.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Lead Form Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        
+        <!-- Left: Contact Details & Google Map -->
+        <div class="contact-info">
+          <p class="section-subtitle">Bizimle İletişime Geçin</p>
+          <h2 class="contact-title">Doğrudan Ulaşın</h2>
+          <p class="contact-desc">Ofisimize gelip projelerinizi bizimle yüz yüze konuşabilir, telefon açabilir veya hızlı WhatsApp destek hattımızdan bize mesaj gönderebilirsiniz.</p>
+
+          <div class="contact-details" style="margin-bottom: 40px;">
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+              <div>
+                <div class="contact-label">Ofis Adresimiz</div>
+                <div class="contact-value">Kılıçdede Mah. Ülkem Sokak No:8 Borkonut Niş Plaza B Blok Kat:4, D:37, 55030 İlkadım/Samsun</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+              <div>
+                <div class="contact-label">E-Posta</div>
+                <a href="mailto:destek@webbeyaz.com" class="contact-value">destek@webbeyaz.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-headset"></i></div>
+              <div>
+                <div class="contact-label">Müşteri İlişkileri</div>
+                <a href="tel:+905458323929" class="contact-value">+90 545 832 39 29</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+              <div>
+                <div class="contact-label">WhatsApp Hızlı Destek</div>
+                <a href="https://wa.me/+905458323929" class="contact-value" target="_blank" rel="noopener">WhatsApp ile Mesaj Gönderin</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Google Maps Iframe -->
+          <div style="background-color: var(--bg-tertiary); border: 1px solid rgba(255,255,255,0.03); border-radius: 20px; overflow: hidden; height: 250px; position: relative;">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2998.4348758840774!2d36.3495189!3d41.277639!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x408877b93c498e11%3A0x8edcc3ae4f31c4b0!2swebbeyaz.com!5e0!3m2!1str!2str!4v1783328732809!5m2!1str!2str"
+              width="100%" height="250" style="border:0; filter: grayscale(1) invert(0.9) contrast(1.2);"
+              allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+
+        <!-- Right: Quote Request Form -->
+        <div class="contact-form-container" style="background-color: var(--bg-tertiary); border: 1px solid rgba(255,255,255,0.03); padding: 40px; border-radius: 20px;">
+          <h3 style="margin-bottom: 25px; font-family: var(--font-headings); font-size: 1.5rem;" class="text-gradient">Ücretsiz Teklif İsteyin</h3>
+          <form id="quoteForm">
+            <div class="form-group">
+              <label for="name" class="form-label">Adınız Soyadınız / Firma Adı</label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="Örn: Ahmet Yılmaz" required>
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">E-Posta Adresiniz</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="Örn: ahmet@firma.com" required>
+            </div>
+            <div class="form-group">
+              <label for="service" class="form-label">İlgilendiğiniz Hizmet</label>
+              <select id="service" name="service" class="form-input" style="background-color: var(--bg-secondary); border: 1px solid rgba(255,255,255,0.08); color: var(--text-primary); cursor: pointer;" required>
+                <option value="" disabled selected>Hizmet Seçiniz...</option>
+                <option value="Kurumsal Web Tasarım">Kurumsal Web Tasarım & Yazılım</option>
+                <option value="E-Ticaret Sitesi">E-Ticaret Sitesi Çözümleri</option>
+                <option value="Arama Motoru Optimizasyonu (SEO)">Google Arama Motoru Optimizasyonu (SEO)</option>
+                <option value="Sosyal Medya Yönetimi">Sosyal Medya & Grafik Tasarım</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message" class="form-label">Proje Detayları</label>
+              <textarea id="message" name="message" class="form-input" style="height: 120px;" placeholder="Projeniz hakkında kısa bilgi verin (Örn: Hangi sektörde faaliyet gösterdiğiniz, sayfa istekleriniz vb.)..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit-btn">Teklifi Gönder <i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+          <div class="form-success-msg" id="formSuccess" style="display: none; background-color: rgba(76, 175, 80, 0.1); border: 1px solid rgba(76, 175, 80, 0.2); padding: 20px; border-radius: 12px; font-size: 0.95rem; text-align: center; color: #4caf50; line-height: 1.6;">
+            <i class="fa-solid fa-circle-check" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+            Mesajınız başarıyla iletildi! En kısa sürede sizinle iletişime geçip fiyat teklifimizi ileteceğiz.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-desc">
+          <a href="#home" class="logo-text">samsun<span class="text-gradient">web</span>tasarım</a>
+          <p class="footer-desc">Web tasarım, yazılım geliştirme ve Google yerel SEO çözümleriyle Samsun'daki işletmelerin güvenilir dijital ortağıyız.</p>
+          <div class="footer-social-links">
+            <a href="https://www.facebook.com/webbeyaz/" target="_blank" rel="noopener" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/websiyah/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Hizmetlerimiz</h3>
+          <ul class="footer-menu">
+            <li><a href="#services">Kurumsal Web Tasarım</a></li>
+            <li><a href="#services">E-Ticaret Çözümleri</a></li>
+            <li><a href="#services">Arama Motoru Optimizasyonu</a></li>
+            <li><a href="#services">Sosyal Medya Yönetimi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Hızlı Menü</h3>
+          <ul class="footer-menu">
+            <li><a href="#home">Ana Sayfa</a></li>
+            <li><a href="#services">Hizmetlerimiz</a></li>
+            <li><a href="#portfolio">Projelerimiz</a></li>
+            <li><a href="#about">Biz Kimiz</a></li>
+            <li><a href="#contact">Teklif Al</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Grup Sitelerimiz</h3>
+          <ul class="footer-menu">
+            <li><a href="https://www.webbeyaz.com" target="_blank" rel="noopener">webbeyaz.com</a></li>
+            <li><a href="https://www.websiyah.com" target="_blank" rel="noopener">websiyah.com</a></li>
+            <li><a href="admin/login.html">Yönetim Paneli</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          &copy; 2026 Samsun Web Tasarım. Tüm Hakları Saklıdır. Bir İşkoçum Dijital Medya Kuruluşudur.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Gizlilik Politikası</a>
+          <a href="#">Kullanım Şartları</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Files -->
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>

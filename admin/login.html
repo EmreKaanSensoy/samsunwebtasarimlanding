@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetici Girişi | Samsun Web Tasarım</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    :root {
+      --bg-primary: #121212;
+      --bg-card: #1e1e1e;
+      --accent-color: #ff5722;
+      --accent-gradient: linear-gradient(135deg, #ff5722 0%, #ff7043 100%);
+      --text-primary: #ffffff;
+      --text-secondary: #b3b3b3;
+      --border-color: rgba(255, 255, 255, 0.05);
+      --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-family);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Abstract Neon BG elements */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255, 87, 34, 0.15) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      z-index: 1;
+    }
+
+    body::after {
+      content: '';
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(255, 87, 34, 0.1) 0%, transparent 70%);
+      bottom: -150px;
+      left: -150px;
+      z-index: 1;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 40px 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      z-index: 5;
+      text-align: center;
+      transform: translateY(0);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .login-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px rgba(255, 87, 34, 0.05);
+    }
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .text-gradient {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .login-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 35px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    .form-input {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 16px 14px 45px;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent-color);
+      background-color: rgba(255, 255, 255, 0.04);
+      box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.15);
+    }
+
+    .form-input:focus + .input-icon {
+      color: var(--accent-color);
+    }
+
+    .login-btn {
+      width: 100%;
+      background: var(--accent-gradient);
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s, filter 0.2s;
+      margin-top: 10px;
+    }
+
+    .login-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .login-btn:active {
+      transform: scale(0.98);
+    }
+
+    .error-msg {
+      color: #ff5252;
+      background-color: rgba(255, 82, 82, 0.1);
+      border: 1px solid rgba(255, 82, 82, 0.2);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .back-home {
+      display: inline-block;
+      margin-top: 25px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .back-home:hover {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <a href="../index.html" class="logo-text">samsun<span class="text-gradient">web</span>tasarım</a>
+    <p class="login-subtitle">Yönetici Kontrol Paneli Girişi</p>
+
+    <div class="error-msg" id="errorMsg">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <span>Kullanıcı adı veya şifre hatalı.</span>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label class="form-label" for="username">E-posta / Kullanıcı Adı</label>
+        <div class="input-wrapper">
+          <input class="form-input" type="text" id="username" required placeholder="admin@ornek.com veya admin">
+          <i class="fa-solid fa-user input-icon"></i>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Şifre</label>
+        <div class="input-wrapper">
+          <input class="form-input" type="password" id="password" required placeholder="••••••••">
+          <i class="fa-solid fa-lock input-icon"></i>
+        </div>
+      </div>
+
+      <button type="submit" class="login-btn">
+        Giriş Yap <i class="fa-solid fa-arrow-right-to-bracket"></i>
+      </button>
+    </form>
+
+    <a href="../index.html" class="back-home">
+      <i class="fa-solid fa-arrow-left-long"></i> Siteye Geri Dön
+    </a>
+  </div>
+
+  <script src="../config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Hybrid authentication logic (Demo / Production)
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      const errorMsg = document.getElementById('errorMsg');
+      const submitBtn = document.querySelector('.login-btn');
+      const originalBtnHTML = submitBtn.innerHTML;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Giriş Yapılıyor...';
+      errorMsg.style.display = 'none';
+
+      try {
+        if (typeof CONFIG !== 'undefined' && CONFIG.ENV === 'production' && CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY) {
+          // Production Mode: Supabase Auth
+          const supabaseClient = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+          const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: u,
+            password: p
+          });
+          if (error) throw error;
+          
+          sessionStorage.setItem('isAdmin', 'true');
+          sessionStorage.setItem('adminEmail', data.user.email);
+          window.location.href = 'index.html';
+        } else {
+          // Demo Mode: LocalStorage static credentials
+          if (u === 'admin' && p === 'admin123') {
+            sessionStorage.setItem('isAdmin', 'true');
+            window.location.href = 'index.html';
+          } else {
+            throw new Error("Geçersiz giriş bilgileri.");
+          }
+        }
+      } catch (err) {
+        console.error("Giriş hatası:", err);
+        errorMsg.style.display = 'flex';
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHTML;
+        if (navigator.vibrate) navigator.vibrate(200);
+      }
+    });
+  </script>
+</body>
+</html>

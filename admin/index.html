@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetici Paneli | Samsun Web Tasarım</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="admin.css">
+  <script>
+    // Auth Guard
+    if (sessionStorage.getItem('isAdmin') !== 'true') {
+      document.documentElement.style.display = 'none';
+      window.location.href = 'login.html';
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Left Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <a href="../index.html" class="logo-text">samsun<span class="text-gradient">web</span>tasarım</a>
+    </div>
+    
+    <ul class="sidebar-menu">
+      <li class="sidebar-item active" id="tabBtn-dashboard">
+        <a href="#" onclick="switchTab('dashboard')">
+          <i class="fa-solid fa-chart-pie"></i> Kontrol Paneli
+        </a>
+      </li>
+      <li class="sidebar-item" id="tabBtn-services">
+        <a href="#" onclick="switchTab('services')">
+          <i class="fa-solid fa-gears"></i> Hizmet Yönetimi
+        </a>
+      </li>
+      <li class="sidebar-item" id="tabBtn-projects">
+        <a href="#" onclick="switchTab('projects')">
+          <i class="fa-solid fa-laptop-code"></i> Proje Yönetimi
+        </a>
+      </li>
+      <li class="sidebar-item" id="tabBtn-quotes">
+        <a href="#" onclick="switchTab('quotes')">
+          <i class="fa-solid fa-paper-plane"></i> Gelen Teklifler
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+      <button class="logout-btn" onclick="resetAppCache()" style="background-color: transparent; border: 1px solid var(--accent-color); color: var(--accent-color); padding: 12px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-family: var(--font-family);">
+        <i class="fa-solid fa-arrows-rotate"></i> Sistemi Güncelle
+      </button>
+      <button class="logout-btn" onclick="logout()" style="padding: 12px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; font-family: var(--font-family);">
+        <i class="fa-solid fa-right-from-bracket"></i> Oturumu Kapat
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Work Content Area -->
+  <main class="main-content">
+    
+    <!-- HEADER -->
+    <header class="page-header">
+      <div>
+        <h1 class="page-title" id="pageTitle">Kontrol Paneli</h1>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 5px;" id="pageSubtitle">Samsun Web Tasarım genel istatistikleri ve genel durumu.</p>
+      </div>
+      <div class="header-actions" id="headerActions">
+        <!-- Dynamic actions injected here -->
+      </div>
+    </header>
+
+    <!-- SECTION 1: DASHBOARD OVERVIEW -->
+    <section class="tab-content active" id="tab-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-info">
+            <span class="stat-label">Toplam Hizmet</span>
+            <span class="stat-val" id="stat-services-count">0</span>
+          </div>
+          <div class="stat-icon"><i class="fa-solid fa-gears"></i></div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-info">
+            <span class="stat-label">Toplam Proje</span>
+            <span class="stat-val" id="stat-projects-count">0</span>
+          </div>
+          <div class="stat-icon"><i class="fa-solid fa-laptop-code"></i></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <span class="stat-label">Gelen Teklifler</span>
+            <span class="stat-val" id="stat-quotes-count">0</span>
+          </div>
+          <div class="stat-icon"><i class="fa-solid fa-paper-plane"></i></div>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom: 20px; font-size: 1.3rem;">Son Gelen Teklifler</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Müşteri / Firma</th>
+              <th>Hizmet</th>
+              <th>Tarih</th>
+              <th>Durum</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="dashboard-quotes-table">
+            <!-- Dynamic Dashboard table rows -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SERVICES MANAGEMENT -->
+    <section class="tab-content" id="tab-services">
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>İkon</th>
+              <th>Hizmet Adı</th>
+              <th>Açıklama</th>
+              <th>Özellikler (Checklist)</th>
+              <th>İşlemler</th>
+            </tr>
+          </thead>
+          <tbody id="services-table-body">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROJECTS MANAGEMENT -->
+    <section class="tab-content" id="tab-projects">
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Proje Başlığı</th>
+              <th>Kategori</th>
+              <th>Açıklama</th>
+              <th>İşlemler</th>
+            </tr>
+          </thead>
+          <tbody id="projects-table-body">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: QUOTES MANAGEMENT -->
+    <section class="tab-content" id="tab-quotes">
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Müşteri / Firma</th>
+              <th>E-Posta</th>
+              <th>İstenen Hizmet</th>
+              <th>Gönderim Tarihi</th>
+              <th>Durum</th>
+              <th>İşlemler</th>
+            </tr>
+          </thead>
+          <tbody id="quotes-table-body">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: ADD/EDIT SERVICE -->
+  <div class="modal-overlay" id="serviceModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="serviceModalTitle">Yeni Hizmet Ekle</h3>
+        <button class="modal-close" onclick="closeModal('serviceModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="serviceForm">
+        <input type="hidden" id="service-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="service-name">Hizmet Adı</label>
+            <input type="text" id="service-name" class="form-input" required placeholder="Örn: Kurumsal Web Tasarım">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="service-desc">Kısa Açıklama</label>
+            <textarea id="service-desc" class="form-input" required placeholder="Hizmet detaylarını özetleyen metin..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="service-icon">İkon Sınıfı (FontAwesome)</label>
+            <input type="text" id="service-icon" class="form-input" required placeholder="Örn: fa-solid fa-code">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="service-features">Özellikler (Virgülle ayırın)</label>
+            <input type="text" id="service-features" class="form-input" placeholder="Örn: Mobil Uyumlu, SEO Altyapısı, Admin Paneli">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('serviceModal')">Vazgeç</button>
+          <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD/EDIT PROJECT -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="projectModalTitle">Yeni Proje Ekle</h3>
+        <button class="modal-close" onclick="closeModal('projectModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="projectForm">
+        <input type="hidden" id="project-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="project-title">Proje Başlığı</label>
+            <input type="text" id="project-title" class="form-input" required placeholder="Örn: Samsun Haber Portalı">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="project-category">Kategori</label>
+            <input type="text" id="project-category" class="form-input" required placeholder="Örn: Portal Tasarımı / Kurumsal">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="project-desc">Açıklama</label>
+            <textarea id="project-desc" class="form-input" required placeholder="Projeye ait detaylar ve yapılan çalışmalar..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="project-bg-image">Proje Görseli (Dosya Yolu veya URL)</label>
+            <input type="text" id="project-bg-image" class="form-input" placeholder="Örn: assets/images/project_tekkekoy.png">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('projectModal')">Vazgeç</button>
+          <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: REVIEW QUOTE / REPLY -->
+  <div class="modal-overlay" id="quoteModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Teklif Talebi İnceleme</h3>
+        <button class="modal-close" onclick="closeModal('quoteModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-row">
+          <span class="detail-label">Gönderen</span>
+          <strong class="detail-val" id="quote-detail-name">-</strong>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">E-Posta Adresi</span>
+          <span class="detail-val" id="quote-detail-email">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">İlgilenilen Hizmet</span>
+          <span class="detail-val" id="quote-detail-service">-</span>
+        </div>
+        <div class="detail-row" style="margin-bottom: 24px;">
+          <span class="detail-label">Proje Detayları</span>
+          <p class="detail-val" id="quote-detail-message" style="background-color: var(--bg-tertiary); padding: 14px; border-radius: 12px; font-size: 0.95rem; border: 1px solid var(--border-color);">-</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="quote-reply-text">Yanıtlama Taslağı</label>
+          <textarea id="quote-reply-text" class="form-input" placeholder="Müşteriye gönderilecek e-posta yanıt taslağı..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('quoteModal')">Kapat</button>
+        <button type="button" class="btn btn-primary" onclick="submitReply()">
+          Cevap E-postası Tasarla <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
