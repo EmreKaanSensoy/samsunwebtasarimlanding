@@ -1209,19 +1209,7 @@ iframe {
   }
 }
 
-/* Glassmorphism Classes for Cards and Forms */
-.glass-card, .service-card, .contact-form, .about-values-card {
-  background: rgba(255, 255, 255, 0.015) !important;
-  border: 1px solid rgba(255, 255, 255, 0.04) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
-}
 
-.service-card:hover, .about-values-card:hover {
-  border-color: rgba(255, 87, 34, 0.2) !important;
-  box-shadow: 0 20px 45px rgba(255, 87, 34, 0.08) !important;
-}
 
 /* Web Browser Mockup Wrapper for Portfolio Showcase */
 .browser-mockup {

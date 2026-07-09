@@ -306,27 +306,19 @@ document.addEventListener('DOMContentLoaded', () => {
       projectsContainer.innerHTML = '';
       projects.forEach((p, index) => {
         const card = document.createElement('div');
-        card.className = 'browser-mockup stagger-item';
+        card.className = 'portfolio-card stagger-item';
         const bgIndex = (index % 3) + 1;
         const bgUrl = p.bg_image ? getAssetPath(p.bg_image) : '';
         const bgStyle = bgUrl ? `style="background-image: url('${escapeHTML(bgUrl)}');"` : '';
         const bgClass = bgUrl ? 'portfolio-visual' : `portfolio-visual mock-bg-${bgIndex}`;
         
         card.innerHTML = `
-          <div class="browser-header">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <div class="browser-address-bar">samsunwebtasarim.com/${escapeHTML(p.title.toLowerCase().replace(/\s+/g, '-'))}</div>
-          </div>
-          <div class="browser-body">
-            <div class="${bgClass}" ${bgStyle}></div>
-            <div class="portfolio-bg"></div>
-            <div class="portfolio-info">
-              <span class="portfolio-tag">${escapeHTML(p.category)}</span>
-              <h3 class="portfolio-title">${escapeHTML(p.title)}</h3>
-              <p class="portfolio-desc">${escapeHTML(p.desc)}</p>
-            </div>
+          <div class="${bgClass}" ${bgStyle}></div>
+          <div class="portfolio-bg"></div>
+          <div class="portfolio-info">
+            <span class="portfolio-tag">${escapeHTML(p.category)}</span>
+            <h3 class="portfolio-title">${escapeHTML(p.title)}</h3>
+            <p class="portfolio-desc">${escapeHTML(p.desc)}</p>
           </div>
         `;
         projectsContainer.appendChild(card);
