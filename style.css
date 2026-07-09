@@ -1129,3 +1129,244 @@ footer.main-footer {
 iframe {
   filter: grayscale(1) invert(0.9) contrast(1.2) !important;
 }
+
+/* Redesign Enhancements (Grid, Glow Blobs, Glassmorphism) */
+.grid-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: center center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+  animation: float-blob 25s infinite alternate ease-in-out;
+  will-change: transform;
+}
+
+.blob-1 {
+  top: 15%;
+  left: -10%;
+  width: 450px;
+  height: 450px;
+  background: var(--accent-color);
+}
+
+.blob-2 {
+  bottom: 10%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: #7c4dff;
+  animation-delay: -6s;
+  animation-duration: 30s;
+}
+
+.blob-3 {
+  top: 50%;
+  left: 35%;
+  width: 380px;
+  height: 380px;
+  background: #00e5ff;
+  animation-delay: -12s;
+  animation-duration: 22s;
+}
+
+@keyframes float-blob {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(90px, 60px) scale(1.15);
+  }
+}
+
+/* Glassmorphism Classes for Cards and Forms */
+.glass-card, .service-card, .contact-form, .about-values-card, .calc-controls, .calc-results {
+  background: rgba(255, 255, 255, 0.015) !important;
+  border: 1px solid rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+}
+
+.service-card:hover, .about-values-card:hover {
+  border-color: rgba(255, 87, 34, 0.2) !important;
+  box-shadow: 0 20px 45px rgba(255, 87, 34, 0.08) !important;
+}
+
+/* Web Browser Mockup Wrapper for Portfolio Showcase */
+.browser-mockup {
+  border-radius: 12px;
+  background: rgba(18, 18, 18, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.browser-header {
+  height: 36px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  position: relative;
+  user-select: none;
+}
+
+.browser-header .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+  display: inline-block;
+}
+
+.browser-header .dot.red { background: #ff5f56; }
+.browser-header .dot.yellow { background: #ffbd2e; }
+.browser-header .dot.green { background: #27c93f; }
+
+.browser-address-bar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding: 3px 25px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 160px;
+  text-align: center;
+}
+
+.browser-body {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10.5;
+  display: flex;
+  flex-direction: column;
+}
+
+.browser-mockup:hover {
+  transform: translateY(-8px) scale(1.015);
+  border-color: rgba(255, 87, 34, 0.3);
+  box-shadow: 0 25px 50px rgba(255, 87, 34, 0.12);
+}
+
+.browser-mockup:hover .portfolio-visual {
+  transform: scale(1.05);
+}
+
+/* Custom Cursor hover state */
+.custom-cursor-circle.hover-active {
+  transform: translate(-50%, -50%) scale(2);
+  background-color: rgba(255, 87, 34, 0.03);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 20px rgba(255, 87, 34, 0.2);
+}
+
+/* Interactive Calculator Styles */
+.calculator-section {
+  padding: var(--section-padding);
+  position: relative;
+  z-index: 1;
+}
+
+.calc-option:hover {
+  border-color: rgba(255, 87, 34, 0.25) !important;
+  background: rgba(255, 87, 34, 0.015) !important;
+  transform: translateY(-3px);
+}
+
+.calc-option.active {
+  border-color: var(--accent-color) !important;
+  background: rgba(255, 87, 34, 0.05) !important;
+  box-shadow: 0 0 25px rgba(255, 87, 34, 0.15);
+}
+
+.calc-option.active i {
+  color: var(--accent-color) !important;
+}
+
+.calc-option.active span {
+  color: var(--text-primary) !important;
+}
+
+.calc-checkbox-label:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.calc-checkbox-label input[type="checkbox"]:checked + span {
+  color: var(--text-primary);
+}
+
+/* Scroll-triggered reveal animation classes */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-list {
+  display: contents;
+}
+
+.stagger-item {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.reveal-on-scroll.active .stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-on-scroll.active .stagger-item:nth-child(1) { transition-delay: 0.1s; }
+.reveal-on-scroll.active .stagger-item:nth-child(2) { transition-delay: 0.25s; }
+.reveal-on-scroll.active .stagger-item:nth-child(3) { transition-delay: 0.4s; }
+.reveal-on-scroll.active .stagger-item:nth-child(4) { transition-delay: 0.55s; }
+
+/* Responsive calculations styles */
+@media (max-width: 992px) {
+  .calc-grid {
+    grid-template-columns: 1fr !important;
+    gap: 30px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .calc-options {
+    grid-template-columns: 1fr !important;
+  }
+}
+

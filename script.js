@@ -306,22 +306,186 @@ document.addEventListener('DOMContentLoaded', () => {
       projectsContainer.innerHTML = '';
       projects.forEach((p, index) => {
         const card = document.createElement('div');
-        card.className = 'portfolio-card';
+        card.className = 'browser-mockup stagger-item';
         const bgIndex = (index % 3) + 1;
         const bgUrl = p.bg_image ? getAssetPath(p.bg_image) : '';
         const bgStyle = bgUrl ? `style="background-image: url('${escapeHTML(bgUrl)}');"` : '';
         const bgClass = bgUrl ? 'portfolio-visual' : `portfolio-visual mock-bg-${bgIndex}`;
+        
         card.innerHTML = `
-          <div class="${bgClass}" ${bgStyle}></div>
-          <div class="portfolio-bg"></div>
-          <div class="portfolio-info">
-            <span class="portfolio-tag">${escapeHTML(p.category)}</span>
-            <h3 class="portfolio-title">${escapeHTML(p.title)}</h3>
-            <p class="portfolio-desc">${escapeHTML(p.desc)}</p>
+          <div class="browser-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <div class="browser-address-bar">samsunwebtasarim.com/${escapeHTML(p.title.toLowerCase().replace(/\s+/g, '-'))}</div>
+          </div>
+          <div class="browser-body">
+            <div class="${bgClass}" ${bgStyle}></div>
+            <div class="portfolio-bg"></div>
+            <div class="portfolio-info">
+              <span class="portfolio-tag">${escapeHTML(p.category)}</span>
+              <h3 class="portfolio-title">${escapeHTML(p.title)}</h3>
+              <p class="portfolio-desc">${escapeHTML(p.desc)}</p>
+            </div>
           </div>
         `;
         projectsContainer.appendChild(card);
       });
+    }
+
+    // --- 8. Custom Cursor Hover Expansion ---
+    const cursorCircle = document.getElementById('cursorCircle');
+    const interactiveElements = document.querySelectorAll('a, button, .calc-option, .calc-checkbox-label, input, select, textarea');
+    interactiveElements.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        if (cursorCircle) cursorCircle.classList.add('hover-active');
+      });
+      el.addEventListener('mouseleave', () => {
+        if (cursorCircle) cursorCircle.classList.remove('hover-active');
+      });
+    });
+
+    // --- 9. Intersection Observer Scroll Reveal ---
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+    revealElements.forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // --- 10. Interactive Budget & Timeline Estimator ---
+    const calcOptions = document.querySelectorAll('.calc-option');
+    const calcPagesInput = document.getElementById('calc-pages');
+    const calcPagesVal = document.getElementById('calc-pages-val');
+    const calcPagesGroup = document.getElementById('calc-pages-group');
+    const calcAddons = document.querySelectorAll('.calc-addon');
+    
+    const resType = document.getElementById('calc-res-type');
+    const resPages = document.getElementById('calc-res-pages');
+    const resTime = document.getElementById('calc-res-time');
+    const resPrice = document.getElementById('calc-res-price');
+    const calcSubmitBtn = document.getElementById('calc-submit-btn');
+
+    if (calcOptions.length > 0) {
+      let activeType = 'web';
+      let basePrice = 15000;
+      let baseTime = 15;
+
+      function updateCalculator() {
+        if (activeType === 'seo' || activeType === 'social') {
+          if (calcPagesGroup) calcPagesGroup.style.display = 'none';
+        } else {
+          if (calcPagesGroup) calcPagesGroup.style.display = 'block';
+        }
+
+        const pages = calcPagesInput ? parseInt(calcPagesInput.value) : 5;
+        if (calcPagesVal) calcPagesVal.textContent = pages;
+        if (resPages) resPages.textContent = (activeType === 'seo' || activeType === 'social') ? 'N/A' : `${pages} Sayfa`;
+
+        let price = basePrice;
+        let time = baseTime;
+
+        if (activeType === 'web' && pages > 5) {
+          price += (pages - 5) * 800;
+          time += Math.ceil((pages - 5) * 0.5);
+        } else if (activeType === 'ecommerce' && pages > 10) {
+          price += (pages - 10) * 1200;
+          time += Math.ceil((pages - 10) * 0.5);
+        }
+
+        calcAddons.forEach(addon => {
+          if (addon.checked) {
+            price += parseInt(addon.dataset.cost);
+            time += parseInt(addon.dataset.time);
+          }
+        });
+
+        if (resPrice) resPrice.textContent = price.toLocaleString('tr-TR') + ' TL';
+        if (resTime) resTime.textContent = time + ' Gün';
+      }
+
+      calcOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+          calcOptions.forEach(o => {
+            o.classList.remove('active');
+            o.querySelector('i').style.color = 'var(--text-secondary)';
+            o.querySelector('span').style.color = 'var(--text-secondary)';
+            o.style.borderColor = 'rgba(255,255,255,0.05)';
+            o.style.background = 'rgba(255,255,255,0.02)';
+          });
+          opt.classList.add('active');
+          opt.querySelector('i').style.color = 'var(--accent-color)';
+          opt.querySelector('span').style.color = 'var(--text-primary)';
+          opt.style.borderColor = 'var(--accent-color)';
+          opt.style.background = 'rgba(255, 87, 34, 0.05)';
+          
+          activeType = opt.dataset.value;
+          basePrice = parseInt(opt.dataset.base);
+          baseTime = parseInt(opt.dataset.time);
+          
+          if (resType) resType.textContent = opt.querySelector('span').textContent;
+          updateCalculator();
+        });
+      });
+
+      if (calcPagesInput) {
+        calcPagesInput.addEventListener('input', updateCalculator);
+      }
+      calcAddons.forEach(addon => {
+        addon.addEventListener('change', updateCalculator);
+      });
+
+      if (calcSubmitBtn) {
+        calcSubmitBtn.addEventListener('click', () => {
+          const serviceSelect = document.getElementById('service');
+            if (activeType === 'web') serviceSelect.value = 'Kurumsal Web Tasarım';
+            else if (activeType === 'ecommerce') serviceSelect.value = 'E-Ticaret Sitesi';
+            else if (activeType === 'seo') serviceSelect.value = 'Arama Motoru Optimizasyonu (SEO)';
+            else if (activeType === 'social') serviceSelect.value = 'Sosyal Medya Yönetimi';
+            
+            serviceSelect.dispatchEvent(new Event('change'));
+          }
+
+          const addonsList = [];
+          calcAddons.forEach(addon => {
+            if (addon.checked) {
+              addonsList.push(addon.parentNode.textContent.trim());
+            }
+          });
+          const addonsText = addonsList.length > 0 ? addonsList.join(', ') : 'Yok';
+          const pagesText = (activeType === 'seo' || activeType === 'social') ? 'N/A' : (calcPagesInput ? calcPagesInput.value : '5');
+
+          const messageTextarea = document.getElementById('message');
+          if (messageTextarea) {
+            messageTextarea.value = `Merhaba, bütçe hesaplayıcıyı kullanarak oluşturduğum ön teklif talebi:\n` +
+              `- Hizmet: ${resType ? resType.textContent : ''}\n` +
+              `- Sayfa Sayısı: ${pagesText}\n` +
+              `- Seçilen Ek Özellikler: ${addonsText}\n` +
+              `- Tahmini Bütçe: ${resPrice ? resPrice.textContent : ''}\n` +
+              `- Tahmini Süre: ${resTime ? resTime.textContent : ''}\n` +
+              `Konu hakkında detaylı bilgi almak istiyorum.`;
+            messageTextarea.dispatchEvent(new Event('input'));
+          }
+
+          const contactSection = document.getElementById('contact');
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+              const nameInput = document.getElementById('name');
+              if (nameInput) nameInput.focus();
+            }, 800);
+          }
+        });
+      }
     }
   }
   loadAllDynamicContent();

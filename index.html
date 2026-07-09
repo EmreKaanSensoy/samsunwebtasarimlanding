@@ -80,6 +80,12 @@
   <div class="custom-cursor" id="cursorDot"></div>
   <div class="custom-cursor-circle" id="cursorCircle"></div>
 
+  <!-- Background Grid & Neon Glow Blobs -->
+  <div class="grid-bg"></div>
+  <div class="glow-blob blob-1"></div>
+  <div class="glow-blob blob-2"></div>
+  <div class="glow-blob blob-3"></div>
+
   <!-- Preloader -->
   <div class="preloader" id="preloader">
     <div class="preloader-logo" id="preloaderLogo"></div>
@@ -102,6 +108,7 @@
           <li><a href="#home" class="active">Ana Sayfa</a></li>
           <li><a href="#services">Hizmetlerimiz</a></li>
           <li><a href="#portfolio">Projelerimiz</a></li>
+          <li><a href="#calculator">Bütçe Hesapla</a></li>
           <li><a href="#about">Biz Kimiz</a></li>
           <li><a href="#contact" class="btn-nav-teklif">Teklif Al</a></li>
         </ul>
@@ -185,7 +192,7 @@
   </section>
 
   <!-- Portfolio / Projects Section -->
-  <section class="portfolio-section" id="portfolio">
+  <section class="portfolio-section reveal-on-scroll" id="portfolio">
     <div class="container">
       <p class="section-subtitle">Neler Yaptık?</p>
       <h2 class="section-title">Bazı Başarı Hikayelerimiz</h2>
@@ -214,7 +221,7 @@
   </section>
 
   <!-- About Us Section (Biz Kimiz) -->
-  <section class="contact-section" id="about" style="background-color: var(--bg-primary);">
+  <section class="contact-section reveal-on-scroll" id="about" style="background-color: var(--bg-primary);">
     <div class="container">
       <div class="contact-grid" style="align-items: center;">
         <div>
@@ -239,8 +246,106 @@
     </div>
   </section>
 
+  <!-- Interactive Budget & Estimate Calculator Section -->
+  <section class="calculator-section reveal-on-scroll" id="calculator">
+    <div class="container">
+      <p class="section-subtitle" style="text-align: center;">Bütçenizi Planlayın</p>
+      <h2 class="section-title" style="text-align: center;">İnteraktif Proje Bütçe ve Süre Hesaplayıcı</h2>
+      <p class="contact-desc" style="text-align: center; max-width: 700px; margin: 0 auto 50px auto;">İhtiyacınız olan özellikleri seçerek projenizin tahmini bütçesini ve teslim süresini anında hesaplayın, hedeflerinizi belirleyin.</p>
+      
+      <div class="calc-grid" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; margin-bottom: 60px; text-align: left;">
+        <!-- Left: Form Controls -->
+        <div class="calc-controls glass-card" style="padding: 40px; border-radius: 20px; background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);">
+          
+          <div class="calc-group" style="margin-bottom: 30px;">
+            <label class="calc-label" style="display: block; font-size: 1.05rem; font-weight: 600; margin-bottom: 15px; color: var(--text-primary);"><i class="fa-solid fa-layer-group text-gradient" style="margin-right: 8px;"></i> Hizmet / Proje Türü</label>
+            <div class="calc-options" id="calc-project-type" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+              <div class="calc-option active" data-value="web" data-base="15000" data-time="15" style="border: 1px solid rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(255,255,255,0.02);">
+                <i class="fa-solid fa-laptop-code" style="font-size: 1.8rem; color: var(--accent-color);"></i>
+                <span style="font-size: 0.95rem; font-weight: 500; color: var(--text-primary);">Kurumsal Web Sitesi</span>
+              </div>
+              <div class="calc-option" data-value="ecommerce" data-base="25000" data-time="25" style="border: 1px solid rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(255,255,255,0.02);">
+                <i class="fa-solid fa-basket-shopping" style="font-size: 1.8rem; color: var(--text-secondary);"></i>
+                <span style="font-size: 0.95rem; font-weight: 500; color: var(--text-secondary);">E-Ticaret Sitesi</span>
+              </div>
+              <div class="calc-option" data-value="seo" data-base="8000" data-time="20" style="border: 1px solid rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(255,255,255,0.02);">
+                <i class="fa-solid fa-magnifying-glass-chart" style="font-size: 1.8rem; color: var(--text-secondary);"></i>
+                <span style="font-size: 0.95rem; font-weight: 500; color: var(--text-secondary);">Google SEO</span>
+              </div>
+              <div class="calc-option" data-value="social" data-base="10000" data-time="10" style="border: 1px solid rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(255,255,255,0.02);">
+                <i class="fa-solid fa-palette" style="font-size: 1.8rem; color: var(--text-secondary);"></i>
+                <span style="font-size: 0.95rem; font-weight: 500; color: var(--text-secondary);">Sosyal Medya & Tasarım</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-group" id="calc-pages-group" style="margin-bottom: 30px;">
+            <label class="calc-label" style="display: block; font-size: 1.05rem; font-weight: 600; margin-bottom: 15px; color: var(--text-primary);"><i class="fa-solid fa-copy text-gradient" style="margin-right: 8px;"></i> Sayfa / İçerik Sayısı: <span id="calc-pages-val" style="color: var(--accent-color); font-weight: 700; font-size: 1.1rem; margin-left: 5px;">5</span></label>
+            <input type="range" class="calc-slider" id="calc-pages" min="1" max="50" value="5" style="width: 100%; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); outline: none; cursor: pointer; accent-color: var(--accent-color);">
+          </div>
+
+          <div class="calc-group">
+            <label class="calc-label" style="display: block; font-size: 1.05rem; font-weight: 600; margin-bottom: 15px; color: var(--text-primary);"><i class="fa-solid fa-circle-plus text-gradient" style="margin-right: 8px;"></i> Ek Modüller ve Özellikler</label>
+            <div class="calc-addons" style="display: flex; flex-direction: column; gap: 12px;">
+              <label class="calc-checkbox-label" style="display: flex; align-items: center; gap: 12px; font-size: 0.95rem; color: var(--text-secondary); cursor: pointer; transition: color 0.3s ease;">
+                <input type="checkbox" class="calc-addon" data-value="multilang" data-cost="5000" data-time="5" style="width: 18px; height: 18px; accent-color: var(--accent-color); cursor: pointer;">
+                <span><i class="fa-solid fa-language" style="margin-right: 6px; width: 16px;"></i> Çoklu Dil Desteği (+5.000 TL / +5 Gün)</span>
+              </label>
+              <label class="calc-checkbox-label" style="display: flex; align-items: center; gap: 12px; font-size: 0.95rem; color: var(--text-secondary); cursor: pointer; transition: color 0.3s ease;">
+                <input type="checkbox" class="calc-addon" data-value="blog" data-cost="3000" data-time="3" style="width: 18px; height: 18px; accent-color: var(--accent-color); cursor: pointer;">
+                <span><i class="fa-solid fa-newspaper" style="margin-right: 6px; width: 16px;"></i> Blog / Haber Modülü (+3.000 TL / +3 Gün)</span>
+              </label>
+              <label class="calc-checkbox-label" style="display: flex; align-items: center; gap: 12px; font-size: 0.95rem; color: var(--text-secondary); cursor: pointer; transition: color 0.3s ease;">
+                <input type="checkbox" class="calc-addon" data-value="chat" data-cost="2500" data-time="2" style="width: 18px; height: 18px; accent-color: var(--accent-color); cursor: pointer;">
+                <span><i class="fa-solid fa-comments" style="margin-right: 6px; width: 16px;"></i> Canlı Destek & WhatsApp Modülü (+2.500 TL / +2 Gün)</span>
+              </label>
+              <label class="calc-checkbox-label" style="display: flex; align-items: center; gap: 12px; font-size: 0.95rem; color: var(--text-secondary); cursor: pointer; transition: color 0.3s ease;">
+                <input type="checkbox" class="calc-addon" data-value="panel" data-cost="6000" data-time="7" style="width: 18px; height: 18px; accent-color: var(--accent-color); cursor: pointer;">
+                <span><i class="fa-solid fa-sliders" style="margin-right: 6px; width: 16px;"></i> Gelişmiş Admin Yönetim Paneli (+6.000 TL / +7 Gün)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Results Card -->
+        <div class="calc-results glass-card" style="padding: 40px; border-radius: 20px; background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 class="calc-result-title" style="font-size: 1.35rem; font-family: var(--font-headings); font-weight: 600; margin-bottom: 25px; color: var(--text-primary); border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">Proje Özetiniz</h3>
+            
+            <div class="calc-result-item" style="display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 0.95rem;">
+              <span class="calc-result-label" style="color: var(--text-secondary);">Hizmet Türü</span>
+              <span class="calc-result-value" id="calc-res-type" style="color: var(--text-primary); font-weight: 600;">Kurumsal Web Sitesi</span>
+            </div>
+            
+            <div class="calc-result-item" style="display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 0.95rem;">
+              <span class="calc-result-label" style="color: var(--text-secondary);">Sayfa Sayısı</span>
+              <span class="calc-result-value" id="calc-res-pages" style="color: var(--text-primary); font-weight: 600;">5 Sayfa</span>
+            </div>
+
+            <div class="calc-result-item" style="display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 0.95rem;">
+              <span class="calc-result-label" style="color: var(--text-secondary);">Öngörülen Süre</span>
+              <span class="calc-result-value" id="calc-res-time" style="color: var(--accent-color); font-weight: 700;">15 Gün</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 30px;">
+            <div class="calc-result-price-block" style="background: rgba(255, 87, 34, 0.03); border: 1px solid rgba(255, 87, 34, 0.1); padding: 20px; border-radius: 12px; margin-bottom: 20px; text-align: center;">
+              <div class="calc-price-label" style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 5px;">Tahmini Yatırım Bedeli</div>
+              <div class="calc-price-value text-gradient" id="calc-res-price" style="font-size: 2rem; font-family: var(--font-headings); font-weight: 800;">15.000 TL</div>
+            </div>
+
+            <button class="btn-primary" id="calc-submit-btn" style="width: 100%; height: 50px; font-size: 0.95rem; font-weight: 600; border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+              <i class="fa-solid fa-calculator"></i> Bu Teklifle İlerleyin
+            </button>
+            <p class="calc-disclaimer" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 15px; text-align: center; line-height: 1.4;">* Bu hesaplama ön bütçelendirme amaçlıdır. Teknik analiz sonrası nihai bütçe netleşecektir.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact & Lead Form Section -->
-  <section class="contact-section" id="contact">
+  <section class="contact-section reveal-on-scroll" id="contact">
     <div class="container">
       <div class="contact-grid">
         
@@ -355,6 +460,7 @@
             <li><a href="#home">Ana Sayfa</a></li>
             <li><a href="#services">Hizmetlerimiz</a></li>
             <li><a href="#portfolio">Projelerimiz</a></li>
+            <li><a href="#calculator">Bütçe Hesapla</a></li>
             <li><a href="#about">Biz Kimiz</a></li>
             <li><a href="#contact">Teklif Al</a></li>
           </ul>
