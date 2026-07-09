@@ -1195,7 +1195,7 @@ iframe {
 }
 
 /* Glassmorphism Classes for Cards and Forms */
-.glass-card, .service-card, .contact-form, .about-values-card, .calc-controls, .calc-results {
+.glass-card, .service-card, .contact-form, .about-values-card {
   background: rgba(255, 255, 255, 0.015) !important;
   border: 1px solid rgba(255, 255, 255, 0.04) !important;
   backdrop-filter: blur(16px) !important;
@@ -1288,41 +1288,7 @@ iframe {
   box-shadow: 0 0 20px rgba(255, 87, 34, 0.2);
 }
 
-/* Interactive Calculator Styles */
-.calculator-section {
-  padding: var(--section-padding);
-  position: relative;
-  z-index: 1;
-}
 
-.calc-option:hover {
-  border-color: rgba(255, 87, 34, 0.25) !important;
-  background: rgba(255, 87, 34, 0.015) !important;
-  transform: translateY(-3px);
-}
-
-.calc-option.active {
-  border-color: var(--accent-color) !important;
-  background: rgba(255, 87, 34, 0.05) !important;
-  box-shadow: 0 0 25px rgba(255, 87, 34, 0.15);
-}
-
-.calc-option.active i {
-  color: var(--accent-color) !important;
-}
-
-.calc-option.active span {
-  color: var(--text-primary) !important;
-}
-
-.calc-checkbox-label:hover {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-.calc-checkbox-label input[type="checkbox"]:checked + span {
-  color: var(--text-primary);
-}
 
 /* Scroll-triggered reveal animation classes */
 .reveal-on-scroll {
@@ -1356,17 +1322,5 @@ iframe {
 .reveal-on-scroll.active .stagger-item:nth-child(3) { transition-delay: 0.4s; }
 .reveal-on-scroll.active .stagger-item:nth-child(4) { transition-delay: 0.55s; }
 
-/* Responsive calculations styles */
-@media (max-width: 992px) {
-  .calc-grid {
-    grid-template-columns: 1fr !important;
-    gap: 30px !important;
-  }
-}
 
-@media (max-width: 576px) {
-  .calc-options {
-    grid-template-columns: 1fr !important;
-  }
-}
 
