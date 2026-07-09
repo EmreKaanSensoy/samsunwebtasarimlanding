@@ -1,4 +1,3 @@
-// --- HTML Escaping Helper to prevent XSS ---
 function escapeHTML(str) {
   if (!str) return '';
   return str.toString()
@@ -8,8 +7,6 @@ function escapeHTML(str) {
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#039;");
 }
-
-// --- Path Helper to handle root vs subpage relative asset URLs ---
 function getAssetPath(path) {
   if (!path) return '';
   if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) {
@@ -21,10 +18,7 @@ function getAssetPath(path) {
   }
   return path;
 }
-
 document.addEventListener('DOMContentLoaded', () => {
-
-  // --- 0. Global PWA Service Worker Registration ---
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js')
@@ -32,80 +26,55 @@ document.addEventListener('DOMContentLoaded', () => {
         .catch(err => console.warn('PWA Service Worker registration failed:', err));
     });
   }
-
-  // --- 1. Preloader Text and Loading Animation ---
   const preloader = document.getElementById('preloader');
   const preloaderLogo = document.getElementById('preloaderLogo');
   const logoText = "samsunwebtasarım";
-  
-  // Wrap each letter in a span for individual animation
   logoText.split('').forEach((char, index) => {
     const span = document.createElement('span');
     span.textContent = char;
-    // Apply gradient color to 'web'
     if (index >= 6 && index < 9) { // indices for 'w','e','b'
       span.style.color = 'var(--accent-color)';
     }
     span.style.animationDelay = `${index * 0.08}s`;
     preloaderLogo.appendChild(span);
   });
-
-  // Hide preloader after window load
   window.addEventListener('load', () => {
     setTimeout(() => {
       preloader.classList.add('fade-out');
-      // Trigger counter animation check in case it's in view on load
       runCounters();
     }, 1600); // Allow animation to finish
   });
-
-  // Backup timeout in case load event takes too long
   setTimeout(() => {
     if (!preloader.classList.contains('fade-out')) {
       preloader.classList.add('fade-out');
       runCounters();
     }
   }, 4000);
-
-
-  // --- 2. Custom Cursor Follower ---
   const cursorDot = document.getElementById('cursorDot');
   const cursorCircle = document.getElementById('cursorCircle');
-  
   let mouseX = 0;
   let mouseY = 0;
   let circleX = 0;
   let circleY = 0;
-  
   document.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
-    
-    // Immediate position for dot
     cursorDot.style.left = `${mouseX}px`;
     cursorDot.style.top = `${mouseY}px`;
   });
-
-  // Smooth easing for trailing circle
   function animateCursor() {
     const ease = 0.15; // easing rate
     circleX += (mouseX - circleX) * ease;
     circleY += (mouseY - circleY) * ease;
-    
     cursorCircle.style.left = `${circleX}px`;
     cursorCircle.style.top = `${circleY}px`;
-    
     requestAnimationFrame(animateCursor);
   }
   requestAnimationFrame(animateCursor);
-
-
-  // --- 3. Scrolled Header Background & Mobile Menu Toggle ---
   const header = document.getElementById('mainHeader');
   const menuToggle = document.getElementById('menuToggle');
   const navLinksList = document.getElementById('navLinks');
   const navLinks = document.querySelectorAll('.nav-links a');
-
   window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
       header.classList.add('scrolled');
@@ -113,29 +82,20 @@ document.addEventListener('DOMContentLoaded', () => {
       header.classList.remove('scrolled');
     }
   });
-
-  // Mobile menu toggle click
   menuToggle.addEventListener('click', () => {
     menuToggle.classList.toggle('active');
     navLinksList.classList.toggle('active');
   });
-
-  // Close mobile menu on nav link clicks
   navLinks.forEach(link => {
     link.addEventListener('click', () => {
       menuToggle.classList.remove('active');
       navLinksList.classList.remove('active');
     });
   });
-
-
-  // --- 4. Scroll Spy (Active Navigation Link Tracking) ---
   const sections = document.querySelectorAll('section[id]');
-  
   function scrollSpy() {
     let currentSec = 'home';
     const scrollPosition = window.scrollY + 120; // fixed header height offset
-    
     sections.forEach(section => {
       const sectionTop = section.offsetTop;
       const sectionHeight = section.offsetHeight;
@@ -143,7 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
         currentSec = section.getAttribute('id');
       }
     });
-
     navLinks.forEach(link => {
       link.classList.remove('active');
       const href = link.getAttribute('href');
@@ -154,29 +113,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   window.addEventListener('scroll', scrollSpy);
   scrollSpy(); // Run initially to highlight the correct section
-
-
-  // --- 5. Statistics Count Up Animation ---
   const statNumbers = document.querySelectorAll('.stat-num');
   let started = false;
-
   function runCounters() {
     const statsSection = document.querySelector('.stats-section');
     if (!statsSection) return;
-    
     const rect = statsSection.getBoundingClientRect();
     const inView = rect.top <= window.innerHeight && rect.bottom >= 0;
-    
     if (inView && !started) {
       statNumbers.forEach(num => {
         const target = parseInt(num.getAttribute('data-target'));
         const duration = 2000; // 2 seconds
         const stepTime = Math.abs(Math.floor(duration / target));
         let current = 0;
-        
-        // Speed up step time for larger numbers (e.g. 1000, 1500)
         const increment = target > 100 ? Math.ceil(target / 100) : 1;
-        
         const timer = setInterval(() => {
           current += increment;
           if (current >= target) {
@@ -191,13 +141,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   window.addEventListener('scroll', runCounters);
-
-
-  // --- 6. Form Submission, Validation & Database Adapter ---
   const quoteForm = document.getElementById('quoteForm');
   const formSuccess = document.getElementById('formSuccess');
-
-  // Initialize Supabase Client if configured
   let db = null;
   if (typeof CONFIG !== 'undefined' && CONFIG.ENV === 'production' && CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY) {
     try {
@@ -206,32 +151,25 @@ document.addEventListener('DOMContentLoaded', () => {
       console.error("Supabase connection failed:", e);
     }
   }
-
   if (quoteForm) {
     quoteForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
       const submitBtn = quoteForm.querySelector('.form-submit-btn');
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Gönderiliyor...';
-      
       const nameVal = document.getElementById('name').value.trim();
       const emailVal = document.getElementById('email').value.trim();
       const serviceVal = document.getElementById('service').value;
       const messageVal = document.getElementById('message').value.trim();
-
       const now = new Date();
       const dateString = `${now.getDate().toString().padStart(2, '0')}.${(now.getMonth() + 1).toString().padStart(2, '0')}.${now.getFullYear()} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
-
       try {
         if (db) {
-          // Save Quote to Supabase database
           const { error } = await db.from('quotes').insert([
             { name: nameVal, email: emailVal, service: serviceVal, message: messageVal, date: dateString, status: 'Yeni' }
           ]);
           if (error) throw error;
         } else {
-          // Save Quote to LocalStorage
           const quotes = JSON.parse(localStorage.getItem('quotes') || '[]');
           const nextId = quotes.length > 0 ? Math.max(...quotes.map(q => q.id)) + 1 : 1;
           quotes.push({
@@ -245,7 +183,6 @@ document.addEventListener('DOMContentLoaded', () => {
           });
           localStorage.setItem('quotes', JSON.stringify(quotes));
         }
-
         submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Tamamlandı';
         quoteForm.style.display = 'none';
         formSuccess.style.display = 'block';
@@ -256,10 +193,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-
-
-  // --- 7. Dynamic Data Loaders ---
-  // Seed default data if not initialized
   const defaultServices = [
     {
       id: 1,
@@ -290,7 +223,6 @@ document.addEventListener('DOMContentLoaded', () => {
       features: "Kurumsal Kimlik & Logo Tasarımı, Sosyal Medya Şablon Tasarımları, Katalog & Broşür Çalışmaları, Banner ve Afiş Tasarımları"
     }
   ];
-
   const defaultProjects = [
     {
       id: 1,
@@ -314,9 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
       bg_image: "assets/images/project_musiad.png"
     }
   ];
-
   async function loadAllDynamicContent() {
-    // Local seed for fallback
     const cachedServices = localStorage.getItem('services');
     if (!cachedServices || JSON.parse(cachedServices).length < defaultServices.length) {
       localStorage.setItem('services', JSON.stringify(defaultServices));
@@ -324,11 +254,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!localStorage.getItem('projects')) {
       localStorage.setItem('projects', JSON.stringify(defaultProjects));
     }
-
     let services = [];
     let projects = [];
-
-    // Fetch Services
     try {
       if (db) {
         const { data, error } = await db.from('services').select('id, name, desc:description, icon, features').order('id', { ascending: true });
@@ -341,8 +268,6 @@ document.addEventListener('DOMContentLoaded', () => {
       console.warn("Supabase loaded fail, fallback to local services:", e);
       services = JSON.parse(localStorage.getItem('services') || '[]');
     }
-
-    // Fetch Projects
     try {
       if (db) {
         const { data, error } = await db.from('projects').select('id, title, category, desc:description, bg_image').order('id', { ascending: true });
@@ -355,23 +280,18 @@ document.addEventListener('DOMContentLoaded', () => {
       console.warn("Supabase loaded fail, fallback to local projects:", e);
       projects = JSON.parse(localStorage.getItem('projects') || '[]');
     }
-
-    // Render Services directly in landing page grid
     const servicesContainer = document.getElementById('dynamic-home-services-list');
     if (servicesContainer && services.length > 0) {
       servicesContainer.innerHTML = '';
       services.forEach(s => {
         const card = document.createElement('div');
         card.className = 'service-card';
-        
-        // Split features and build bullet points
         let featuresHTML = '';
         if (s.features) {
           featuresHTML = `<ul style="list-style: none; margin-top: 15px; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); text-align: left;">` +
             s.features.split(',').map(f => `<li><i class="fa-solid fa-check" style="color: var(--accent-color); margin-right: 6px;"></i> ${escapeHTML(f.trim())}</li>`).join('') +
             `</ul>`;
         }
-
         card.innerHTML = `
           <div class="service-icon"><i class="${escapeHTML(s.icon || 'fa-solid fa-laptop-code')}"></i></div>
           <h3 class="service-title">${escapeHTML(s.name)}</h3>
@@ -381,8 +301,6 @@ document.addEventListener('DOMContentLoaded', () => {
         servicesContainer.appendChild(card);
       });
     }
-
-    // Render Projects directly in landing page grid
     const projectsContainer = document.getElementById('dynamic-projects-list');
     if (projectsContainer && projects.length > 0) {
       projectsContainer.innerHTML = '';
@@ -390,11 +308,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const card = document.createElement('div');
         card.className = 'portfolio-card';
         const bgIndex = (index % 3) + 1;
-        
         const bgUrl = p.bg_image ? getAssetPath(p.bg_image) : '';
         const bgStyle = bgUrl ? `style="background-image: url('${escapeHTML(bgUrl)}');"` : '';
         const bgClass = bgUrl ? 'portfolio-visual' : `portfolio-visual mock-bg-${bgIndex}`;
-
         card.innerHTML = `
           <div class="${bgClass}" ${bgStyle}></div>
           <div class="portfolio-bg"></div>
@@ -408,8 +324,5 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
-
-  // Load everything
   loadAllDynamicContent();
-
 });

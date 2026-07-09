@@ -1,4 +1,3 @@
-// --- HTML Escaping Helper to prevent XSS ---
 function escapeHTML(str) {
   if (!str) return '';
   return str.toString()
@@ -8,8 +7,6 @@ function escapeHTML(str) {
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#039;");
 }
-
-// --- Seed Data Initialization (For local fallback storage) ---
 const defaultServices = [
   {
     id: 1,
@@ -40,7 +37,6 @@ const defaultServices = [
     features: "Kurumsal Kimlik & Logo Tasarımı, Sosyal Medya Şablon Tasarımları, Katalog & Broşür Çalışmaları, Banner ve Afiş Tasarımları"
   }
 ];
-
 const defaultProjects = [
   {
     id: 1,
@@ -64,7 +60,6 @@ const defaultProjects = [
     bg_image: "assets/images/project_musiad.png"
   }
 ];
-
 function initLocalStorage() {
   const cachedServices = localStorage.getItem('services');
   if (!cachedServices || JSON.parse(cachedServices).length < defaultServices.length) {
@@ -78,8 +73,6 @@ function initLocalStorage() {
   }
 }
 initLocalStorage();
-
-// --- Supabase Client Initialization ---
 let db = null;
 if (typeof CONFIG !== 'undefined' && CONFIG.ENV === 'production' && CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY) {
   try {
@@ -88,8 +81,6 @@ if (typeof CONFIG !== 'undefined' && CONFIG.ENV === 'production' && CONFIG.SUPAB
     console.error("Supabase client failed to connect:", e);
   }
 }
-
-// --- Get Logged-in Admin Email ---
 async function getAdminEmail() {
   let email = sessionStorage.getItem('adminEmail');
   if (!email && db) {
@@ -105,8 +96,6 @@ async function getAdminEmail() {
   }
   return email;
 }
-
-// --- Dynamic Database Adaptors ---
 async function fetchServices() {
   try {
     if (db) {
@@ -119,7 +108,6 @@ async function fetchServices() {
   }
   return JSON.parse(localStorage.getItem('services') || '[]');
 }
-
 async function fetchProjects() {
   try {
     if (db) {
@@ -132,7 +120,6 @@ async function fetchProjects() {
   }
   return JSON.parse(localStorage.getItem('projects') || '[]');
 }
-
 async function fetchQuotes() {
   try {
     if (db) {
@@ -145,7 +132,6 @@ async function fetchQuotes() {
   }
   return JSON.parse(localStorage.getItem('quotes') || '[]');
 }
-
 async function saveServiceItem(id, name, desc, icon, features) {
   try {
     if (db) {
@@ -161,8 +147,6 @@ async function saveServiceItem(id, name, desc, icon, features) {
   } catch (e) {
     console.warn("Supabase save service failed, saving local:", e);
   }
-
-  // Local fallback
   let services = JSON.parse(localStorage.getItem('services') || '[]');
   if (id) {
     services = services.map(s => s.id === id ? { id, name, desc, icon, features } : s);
@@ -172,7 +156,6 @@ async function saveServiceItem(id, name, desc, icon, features) {
   }
   localStorage.setItem('services', JSON.stringify(services));
 }
-
 async function deleteServiceItem(id) {
   try {
     if (db) {
@@ -183,13 +166,10 @@ async function deleteServiceItem(id) {
   } catch (e) {
     console.warn("Supabase delete service failed, using local:", e);
   }
-
-  // Local fallback
   let services = JSON.parse(localStorage.getItem('services') || '[]');
   services = services.filter(s => s.id !== id);
   localStorage.setItem('services', JSON.stringify(services));
 }
-
 async function saveProjectItem(id, title, category, desc, bg_image) {
   try {
     if (db) {
@@ -205,8 +185,6 @@ async function saveProjectItem(id, title, category, desc, bg_image) {
   } catch (e) {
     console.warn("Supabase save project failed, saving local:", e);
   }
-
-  // Local fallback
   let projects = JSON.parse(localStorage.getItem('projects') || '[]');
   if (id) {
     projects = projects.map(p => p.id === id ? { id, title, category, desc, bg_image } : p);
@@ -216,7 +194,6 @@ async function saveProjectItem(id, title, category, desc, bg_image) {
   }
   localStorage.setItem('projects', JSON.stringify(projects));
 }
-
 async function deleteProjectItem(id) {
   try {
     if (db) {
@@ -227,13 +204,10 @@ async function deleteProjectItem(id) {
   } catch (e) {
     console.warn("Supabase delete project failed, using local:", e);
   }
-
-  // Local fallback
   let projects = JSON.parse(localStorage.getItem('projects') || '[]');
   projects = projects.filter(p => p.id !== id);
   localStorage.setItem('projects', JSON.stringify(projects));
 }
-
 async function updateQuoteStatus(id, status) {
   try {
     if (db) {
@@ -244,13 +218,10 @@ async function updateQuoteStatus(id, status) {
   } catch (e) {
     console.warn("Supabase update quote status failed, using local:", e);
   }
-
-  // Local fallback
   let quotes = JSON.parse(localStorage.getItem('quotes') || '[]');
   quotes = quotes.map(q => q.id === id ? { ...q, status } : q);
   localStorage.setItem('quotes', JSON.stringify(quotes));
 }
-
 async function deleteQuoteItem(id) {
   try {
     if (db) {
@@ -261,14 +232,10 @@ async function deleteQuoteItem(id) {
   } catch (e) {
     console.warn("Supabase delete quote failed, using local:", e);
   }
-
-  // Local fallback
   let quotes = JSON.parse(localStorage.getItem('quotes') || '[]');
   quotes = quotes.filter(q => q.id !== id);
   localStorage.setItem('quotes', JSON.stringify(quotes));
 }
-
-// --- Tab Switching Logic ---
 async function switchTab(tabId) {
   document.querySelectorAll('.tab-content').forEach(section => {
     section.classList.remove('active');
@@ -276,15 +243,12 @@ async function switchTab(tabId) {
   document.querySelectorAll('.sidebar-item').forEach(btn => {
     btn.classList.remove('active');
   });
-
   document.getElementById(`tab-${tabId}`).classList.add('active');
   document.getElementById(`tabBtn-${tabId}`).classList.add('active');
-
   const title = document.getElementById('pageTitle');
   const subtitle = document.getElementById('pageSubtitle');
   const actions = document.getElementById('headerActions');
   actions.innerHTML = '';
-
   if (tabId === 'dashboard') {
     title.textContent = 'Kontrol Paneli';
     subtitle.textContent = 'Samsun Web Tasarım genel istatistikleri ve genel durumu.';
@@ -306,45 +270,33 @@ async function switchTab(tabId) {
     await renderQuotes();
   }
 }
-
-// --- Stats Widget Counter ---
 async function updateStats() {
   const services = await fetchServices();
   const projects = await fetchProjects();
   const quotes = await fetchQuotes();
-
   document.getElementById('stat-services-count').textContent = services.length;
   document.getElementById('stat-projects-count').textContent = projects.length;
   document.getElementById('stat-quotes-count').textContent = quotes.length;
 }
-
-// --- Modal Helper Functions ---
 function openModal(id) {
   document.getElementById(id).classList.add('active');
 }
-
 function closeModal(id) {
   document.getElementById(id).classList.remove('active');
 }
-
-// --- Logout ---
 function logout() {
   sessionStorage.removeItem('isAdmin');
   sessionStorage.removeItem('adminEmail');
   window.location.href = 'login.html';
 }
-
-// --- SERVICES RENDER & EDIT ---
 async function renderServices() {
   const services = await fetchServices();
   const tbody = document.getElementById('services-table-body');
   tbody.innerHTML = '';
-
   if (services.length === 0) {
     tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--text-secondary);">Kayıtlı hizmet bulunamadı.</td></tr>`;
     return;
   }
-
   services.forEach(service => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
@@ -362,12 +314,10 @@ async function renderServices() {
     tbody.appendChild(tr);
   });
 }
-
 async function openServiceModal(id = null) {
   const form = document.getElementById('serviceForm');
   form.reset();
   document.getElementById('service-id').value = '';
-
   if (id !== null) {
     document.getElementById('serviceModalTitle').textContent = 'Hizmeti Düzenle';
     const services = await fetchServices();
@@ -384,7 +334,6 @@ async function openServiceModal(id = null) {
   }
   openModal('serviceModal');
 }
-
 document.getElementById('serviceForm').addEventListener('submit', async function(e) {
   e.preventDefault();
   const idVal = document.getElementById('service-id').value;
@@ -392,15 +341,12 @@ document.getElementById('serviceForm').addEventListener('submit', async function
   const desc = document.getElementById('service-desc').value.trim();
   const icon = document.getElementById('service-icon').value.trim();
   const features = document.getElementById('service-features').value.trim();
-
   const id = idVal !== '' ? parseInt(idVal) : null;
   await saveServiceItem(id, name, desc, icon, features);
-  
   closeModal('serviceModal');
   await renderServices();
   await updateStats();
 });
-
 async function deleteService(id) {
   if (confirm('Bu hizmeti silmek istediğinizden emin misiniz?')) {
     await deleteServiceItem(id);
@@ -408,18 +354,14 @@ async function deleteService(id) {
     await updateStats();
   }
 }
-
-// --- PROJECTS RENDER & EDIT ---
 async function renderProjects() {
   const projects = await fetchProjects();
   const tbody = document.getElementById('projects-table-body');
   tbody.innerHTML = '';
-
   if (projects.length === 0) {
     tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--text-secondary);">Kayıtlı proje bulunamadı.</td></tr>`;
     return;
   }
-
   projects.forEach(project => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
@@ -436,13 +378,11 @@ async function renderProjects() {
     tbody.appendChild(tr);
   });
 }
-
 async function openProjectModal(id = null) {
   const form = document.getElementById('projectForm');
   form.reset();
   document.getElementById('project-id').value = '';
   document.getElementById('project-bg-image').value = '';
-
   if (id !== null) {
     document.getElementById('projectModalTitle').textContent = 'Projeyi Düzenle';
     const projects = await fetchProjects();
@@ -459,7 +399,6 @@ async function openProjectModal(id = null) {
   }
   openModal('projectModal');
 }
-
 document.getElementById('projectForm').addEventListener('submit', async function(e) {
   e.preventDefault();
   const idVal = document.getElementById('project-id').value;
@@ -467,15 +406,12 @@ document.getElementById('projectForm').addEventListener('submit', async function
   const category = document.getElementById('project-category').value.trim();
   const desc = document.getElementById('project-desc').value.trim();
   const bg_image = document.getElementById('project-bg-image').value.trim();
-
   const id = idVal !== '' ? parseInt(idVal) : null;
   await saveProjectItem(id, title, category, desc, bg_image);
-
   closeModal('projectModal');
   await renderProjects();
   await updateStats();
 });
-
 async function deleteProject(id) {
   if (confirm('Bu projeyi silmek istediğinizden emin misiniz?')) {
     await deleteProjectItem(id);
@@ -483,20 +419,15 @@ async function deleteProject(id) {
     await updateStats();
   }
 }
-
-// --- QUOTES RENDER & READ ---
 let currentQuoteId = null;
-
 async function renderQuotes() {
   const quotes = await fetchQuotes();
   const tbody = document.getElementById('quotes-table-body');
   tbody.innerHTML = '';
-
   if (quotes.length === 0) {
     tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color: var(--text-secondary);">Gelen teklif talebi bulunamadı.</td></tr>`;
     return;
   }
-
   quotes.forEach(quote => {
     const badgeClass = quote.status === 'Yeni' ? 'badge-warning' : 'badge-success';
     const tr = document.createElement('tr');
@@ -516,17 +447,14 @@ async function renderQuotes() {
     tbody.appendChild(tr);
   });
 }
-
 async function renderDashboardQuotes() {
   const quotes = await fetchQuotes();
   const tbody = document.getElementById('dashboard-quotes-table');
   tbody.innerHTML = '';
-
   if (quotes.length === 0) {
     tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--text-secondary);">Gelen teklif talebi bulunamadı.</td></tr>`;
     return;
   }
-
   quotes.slice(0, 5).forEach(quote => {
     const badgeClass = quote.status === 'Yeni' ? 'badge-warning' : 'badge-success';
     const tr = document.createElement('tr');
@@ -542,58 +470,43 @@ async function renderDashboardQuotes() {
     tbody.appendChild(tr);
   });
 }
-
 async function openQuoteModal(id) {
   currentQuoteId = id;
   const quotes = await fetchQuotes();
   const quote = quotes.find(q => q.id === id);
-
   if (quote) {
     document.getElementById('quote-detail-name').textContent = quote.name;
     document.getElementById('quote-detail-email').textContent = quote.email;
     document.getElementById('quote-detail-service').textContent = quote.service;
     document.getElementById('quote-detail-message').textContent = quote.message;
-
     const template = `Merhaba Sayın ${quote.name},
-
 Göndermiş olduğunuz "${quote.service}" talebi için teşekkür ederiz. Proje detaylarınızı inceledik. En kısa sürede tarafınıza kapsamlı bir teklif dosyası hazırlayıp sunmak isteriz. 
-
 Görüşmek dileğiyle,
 Samsun Web Tasarım Ajansı`;
     document.getElementById('quote-reply-text').value = template;
-
     if (quote.status === 'Yeni') {
       await updateQuoteStatus(quote.id, 'Okundu');
     }
-
     openModal('quoteModal');
   }
 }
-
 async function submitReply() {
   const replyText = document.getElementById('quote-reply-text').value;
   const quotes = await fetchQuotes();
   const quote = quotes.find(q => q.id === currentQuoteId);
-
   if (quote) {
     await updateQuoteStatus(quote.id, 'Cevaplandı');
     closeModal('quoteModal');
-
     const adminEmail = await getAdminEmail();
     console.log("Giriş yapan Admin E-postası:", adminEmail);
     let gmailUrl = '';
-    
     if (adminEmail && adminEmail.includes('@')) {
-      // Use authuser query parameter for Google Account switching
       gmailUrl = `https://mail.google.com/mail/?authuser=${encodeURIComponent(adminEmail)}&view=cm&fs=1&to=${encodeURIComponent(quote.email)}&su=${encodeURIComponent("Teklif Talebiniz Hakkında - Samsun Web Tasarım")}&body=${encodeURIComponent(replyText)}`;
     } else {
-      // Fallback if no admin email exists (e.g. demo mode)
       gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(quote.email)}&su=${encodeURIComponent("Teklif Talebiniz Hakkında - Samsun Web Tasarım")}&body=${encodeURIComponent(replyText)}`;
     }
-    
     console.log("Açılan Gmail Yönlendirme Linki:", gmailUrl);
     window.open(gmailUrl, '_blank');
-
     const currentTab = document.querySelector('.sidebar-item.active').id;
     if (currentTab.includes('dashboard')) {
       await switchTab('dashboard');
@@ -602,7 +515,6 @@ async function submitReply() {
     }
   }
 }
-
 async function deleteQuote(id) {
   if (confirm('Bu teklif talebini silmek istediğinizden emin misiniz?')) {
     await deleteQuoteItem(id);
@@ -610,21 +522,16 @@ async function deleteQuote(id) {
     await updateStats();
   }
 }
-
-// Initial overview render
 async function initializeDashboard() {
   await updateStats();
   await renderDashboardQuotes();
 }
 initializeDashboard();
-
-// --- Force Clear Service Worker & Caches to Update App ---
 async function resetAppCache() {
   const btn = document.querySelector('button[onclick="resetAppCache()"]');
   const oldHTML = btn.innerHTML;
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Güncelleniyor...';
   btn.disabled = true;
-  
   try {
     if ('serviceWorker' in navigator) {
       const registrations = await navigator.serviceWorker.getRegistrations();
@@ -638,7 +545,6 @@ async function resetAppCache() {
         await caches.delete(key);
       }
     }
-    // Hard reload from server
     window.location.reload(true);
   } catch (e) {
     console.error("Cache reset failed:", e);

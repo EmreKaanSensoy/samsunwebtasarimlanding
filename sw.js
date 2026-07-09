@@ -26,7 +26,6 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  // Yalnızca yerel GET isteklerini önbelleğe al, harici API (Supabase) ve POST isteklerini pas geç.
   if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) {
     return;
   }
@@ -43,7 +42,6 @@ self.addEventListener('fetch', event => {
         return response;
       })
       .catch(() => {
-        // Temiz URL çevrimdışı desteği (Örn: /admin -> /admin/index.html)
         let requestUrl = event.request.url.split('?')[0];
         const lastPart = requestUrl.split('/').pop();
         if (lastPart && !lastPart.includes('.')) {
