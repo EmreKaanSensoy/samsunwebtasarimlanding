@@ -1,4 +1,4 @@
-const CACHE_NAME = 'samsunwebtasarim-v26';
+const CACHE_NAME = 'samsunwebtasarim-v27';
 const ASSETS = [
   './index.html',
   './admin/login.html',

@@ -353,6 +353,28 @@ document.addEventListener('DOMContentLoaded', () => {
     revealElements.forEach(el => {
       revealObserver.observe(el);
     });
+
+    // --- 10. Tilted Video Player Controls (Penta Style) ---
+    const videoWrapper = document.getElementById('heroVideoWrapper');
+    const videoFrame = document.getElementById('heroVideoFrame');
+    const videoCloseBtn = document.getElementById('videoCloseBtn');
+
+    if (videoWrapper && videoFrame && videoCloseBtn) {
+      videoWrapper.addEventListener('click', () => {
+        if (!videoWrapper.classList.contains('playing')) {
+          videoWrapper.classList.add('playing');
+          videoFrame.src = "https://www.youtube-nocookie.com/embed/JXsX2YVqg14?autoplay=1&mute=0&controls=1&rel=0&iv_load_policy=3&playsinline=1";
+          videoFrame.style.opacity = "1";
+        }
+      });
+
+      videoCloseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        videoWrapper.classList.remove('playing');
+        videoFrame.style.opacity = "0";
+        videoFrame.src = "";
+      });
+    }
   }
   loadAllDynamicContent();
 });

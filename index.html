@@ -130,21 +130,21 @@
         </div>
       </div>
       <div class="hero-visual-wrapper reveal-on-scroll">
-        <div class="browser-mockup" style="max-width: 540px; margin-left: auto;">
-          <div class="browser-header">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <div class="browser-address-bar">samsunwebtasarim.com/tanitim.mp4</div>
+        <div class="video-wrapper" id="heroVideoWrapper">
+          <div class="sound-badge" id="soundBadge" style="position: absolute; bottom: 15px; right: 15px; background: rgba(9, 11, 16, 0.75); border: 1px solid rgba(255,255,255,0.12); color: var(--text-primary); padding: 8px 14px; border-radius: 30px; font-size: 0.8rem; font-family: var(--font-headings); font-weight: 600; display: flex; align-items: center; gap: 8px; z-index: 10; transition: all 0.3s ease; pointer-events: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
+            <i class="fa-solid fa-volume-xmark" id="soundIcon" style="color: var(--accent-color);"></i>
+            <span id="soundText">Sesi Açmak İçin Tıkla</span>
           </div>
-          <div class="browser-body">
+          <div class="video-container">
+            <div id="player-placeholder" style="background-image: url('https://img.youtube.com/vi/JXsX2YVqg14/maxresdefault.jpg'); background-size: cover; background-position: center; width: 100%; height: 100%; position: absolute; top:0; left:0; z-index:1; border-radius: 20px;"></div>
             <iframe 
+              id="heroVideoFrame"
               src="https://www.youtube-nocookie.com/embed/JXsX2YVqg14?autoplay=1&mute=1&loop=1&playlist=JXsX2YVqg14&controls=0&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1&enablejsapi=1" 
               title="Samsun Web Tasarım Tanıtım Videosu" 
               frameborder="0" 
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
               allowfullscreen
-              style="width: 100%; height: 100%; object-fit: cover; border: none;">
+              style="width: 100%; height: 100%; border: none; position: absolute; top:0; left:0; z-index:2; border-radius: 20px;">
             </iframe>
           </div>
         </div>
